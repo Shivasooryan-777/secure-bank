@@ -44,8 +44,20 @@ public class Transaction {
     public LocalDateTime getTimestamp() { return timestamp; }
     public long getSequence() { return sequence; }
 
+    public void setId(String id) { this.id = id; }
+    public void setType(Type type) { this.type = type; }
+    public void setAmount(double amount) { this.amount = amount; }
+    public void setAccountId(int accountId) { this.accountId = accountId; }
+    public void setRelatedAccountId(Integer relatedAccountId) { this.relatedAccountId = relatedAccountId; }
+    public void setTimestamp(LocalDateTime timestamp) { this.timestamp = timestamp; }
+    public void setSequence(long sequence) { this.sequence = sequence; }
+
     public TransactionKey toKey() {
         return new TransactionKey(timestamp, sequence);
+    }
+
+    public static void syncSequenceGenerator(long minSequence) {
+        SEQUENCE_GENERATOR.updateAndGet(current -> Math.max(current, minSequence));
     }
 
     @Override

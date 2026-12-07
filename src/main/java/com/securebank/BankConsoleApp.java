@@ -7,6 +7,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
+import com.securebank.dto.AccountDTO;
 import com.securebank.exception.AccountNotFoundException;
 import com.securebank.exception.InsufficientFundsException;
 import com.securebank.exception.InvalidAmountException;
@@ -14,7 +15,7 @@ import com.securebank.exception.NoTransactionToReverseException;
 import com.securebank.model.Account;
 import com.securebank.model.Transaction;
 import com.securebank.repository.AccountRepository;
-import com.securebank.repository.InMemoryAccountRepository;
+import com.securebank.repository.JsonFileAccountRepository;
 import com.securebank.service.AccountService;
 import com.securebank.service.AccountServiceImpl;
 import com.securebank.service.StatementService;
@@ -144,7 +145,7 @@ public class BankConsoleApp {
         } else {
             System.out.println("Found " + accounts.size() + " account(s):");
             for (Account account : accounts) {
-                System.out.println("  " + account);
+                System.out.println("  " + AccountDTO.fromEntity(account));
             }
         }
     }
@@ -156,7 +157,7 @@ public class BankConsoleApp {
             return;
         }
         System.out.println("Accounts (Sorted by ID):");
-        accounts.forEach(a -> System.out.println("  " + a));
+        accounts.forEach(a -> System.out.println("  " + AccountDTO.fromEntity(a)));
     }
 
     private void listAccountsSortedByBalance() {
@@ -168,7 +169,7 @@ public class BankConsoleApp {
             return;
         }
         System.out.println("Accounts (Sorted by Balance " + (descending ? "DESC" : "ASC") + "):");
-        accounts.forEach(a -> System.out.println("  " + a));
+        accounts.forEach(a -> System.out.println("  " + AccountDTO.fromEntity(a)));
     }
 
     private void viewDateRangeStatement() {
@@ -230,8 +231,8 @@ public class BankConsoleApp {
 
     // Manual Dependency Wiring (The "Main" method)
     public static void main(String[] args) {
-        // 1. Create Repository
-        AccountRepository repository = new InMemoryAccountRepository();
+        // 1. Create Repository (JSON-backed for Week 4)
+        AccountRepository repository = new JsonFileAccountRepository();
         // 2. Inject Repository into Services
         AccountService accountService = new AccountServiceImpl(repository);
         StatementService statementService = new StatementServiceImpl(repository);

@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class Account {
     private int id;
     private String customerName;
@@ -30,8 +32,23 @@ public class Account {
         return Collections.unmodifiableList(transactions);
     }
 
+    @JsonIgnore
     public NavigableMap<TransactionKey, Transaction> getTransactionTree() {
         return Collections.unmodifiableNavigableMap(transactionTree);
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public void setTransactions(List<Transaction> transactions) {
+        this.transactions.clear();
+        this.transactionTree.clear();
+        if (transactions != null) {
+            for (Transaction tx : transactions) {
+                addTransaction(tx);
+            }
+        }
     }
 
     public void addTransaction(Transaction transaction) {

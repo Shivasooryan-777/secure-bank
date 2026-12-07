@@ -56,3 +56,7 @@ ehthumbs.db
 .env
 *.env
 application-local.properties
+
+# Local JSON data files (Week 4)
+accounts.json
+transactions.json
