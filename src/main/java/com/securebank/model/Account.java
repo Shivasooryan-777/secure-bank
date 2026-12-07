@@ -3,12 +3,15 @@ package com.securebank.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.NavigableMap;
+import java.util.TreeMap;
 
 public class Account {
     private int id;
     private String customerName;
     private double balance;
     private final List<Transaction> transactions = new ArrayList<>();
+    private final NavigableMap<TransactionKey, Transaction> transactionTree = new TreeMap<>();
 
     public Account() {
     }
@@ -27,15 +30,22 @@ public class Account {
         return Collections.unmodifiableList(transactions);
     }
 
+    public NavigableMap<TransactionKey, Transaction> getTransactionTree() {
+        return Collections.unmodifiableNavigableMap(transactionTree);
+    }
+
     public void addTransaction(Transaction transaction) {
         this.transactions.add(transaction);
+        this.transactionTree.put(transaction.toKey(), transaction);
     }
 
     public Transaction removeLastTransaction() {
         if (transactions.isEmpty()) {
             return null;
         }
-        return transactions.remove(transactions.size() - 1);
+        Transaction removed = transactions.remove(transactions.size() - 1);
+        transactionTree.remove(removed.toKey());
+        return removed;
     }
 
     // Setter for balance (only used by Service layer later)

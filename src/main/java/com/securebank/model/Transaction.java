@@ -2,6 +2,7 @@ package com.securebank.model;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class Transaction {
     public enum Type {
@@ -11,12 +12,15 @@ public class Transaction {
         TRANSFER_OUT
     }
 
+    private static final AtomicLong SEQUENCE_GENERATOR = new AtomicLong(0);
+
     private String id;
     private Type type;
     private double amount;
     private int accountId;
     private Integer relatedAccountId;
     private LocalDateTime timestamp;
+    private long sequence;
 
     // No-arg constructor for Jackson compatibility in Week 4
     public Transaction() {
@@ -29,6 +33,7 @@ public class Transaction {
         this.accountId = accountId;
         this.relatedAccountId = relatedAccountId;
         this.timestamp = LocalDateTime.now();
+        this.sequence = SEQUENCE_GENERATOR.incrementAndGet();
     }
 
     public String getId() { return id; }
@@ -37,6 +42,11 @@ public class Transaction {
     public int getAccountId() { return accountId; }
     public Integer getRelatedAccountId() { return relatedAccountId; }
     public LocalDateTime getTimestamp() { return timestamp; }
+    public long getSequence() { return sequence; }
+
+    public TransactionKey toKey() {
+        return new TransactionKey(timestamp, sequence);
+    }
 
     @Override
     public String toString() {
