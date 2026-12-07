@@ -1,9 +1,17 @@
 package com.securebank.model;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class Account {
     private int id;
     private String customerName;
     private double balance;
+    private final List<Transaction> transactions = new ArrayList<>();
+
+    public Account() {
+    }
 
     public Account(String customerName, double balance) {
         this.customerName = customerName;
@@ -14,6 +22,21 @@ public class Account {
     public int getId() { return id; }
     public String getCustomerName() { return customerName; }
     public double getBalance() { return balance; }
+
+    public List<Transaction> getTransactions() {
+        return Collections.unmodifiableList(transactions);
+    }
+
+    public void addTransaction(Transaction transaction) {
+        this.transactions.add(transaction);
+    }
+
+    public Transaction removeLastTransaction() {
+        if (transactions.isEmpty()) {
+            return null;
+        }
+        return transactions.remove(transactions.size() - 1);
+    }
 
     // Setter for balance (only used by Service layer later)
     public void setBalance(double balance) { this.balance = balance; }

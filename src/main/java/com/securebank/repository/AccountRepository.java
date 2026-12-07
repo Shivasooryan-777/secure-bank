@@ -1,5 +1,6 @@
 package com.securebank.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import com.securebank.model.Account;
@@ -9,5 +10,7 @@ import com.securebank.model.Account;
 public interface AccountRepository {
     Account save(Account account);
     Optional<Account> findById(int id);
+    List<Account> findByCustomerName(String customerName);
+    List<Account> findAll();
     void deleteById(int id);
 }
