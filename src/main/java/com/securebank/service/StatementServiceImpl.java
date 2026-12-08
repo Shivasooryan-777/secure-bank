@@ -15,7 +15,9 @@ import com.securebank.model.Account;
 import com.securebank.model.Transaction;
 import com.securebank.model.TransactionKey;
 import com.securebank.repository.AccountRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class StatementServiceImpl implements StatementService {
 
     private static final Comparator<Account> BALANCE_ASC_COMPARATOR =

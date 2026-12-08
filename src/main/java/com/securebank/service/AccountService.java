@@ -8,6 +8,7 @@ import com.securebank.model.Transaction;
 // The Interface: Defines the business capabilities of the bank.
 public interface AccountService {
     Account createAccount(String customerName);
+    Account getAccountById(int accountId);
     void deposit(int accountId, double amount);
     void withdraw(int accountId, double amount);
     void transfer(int fromAccountId, int toAccountId, double amount);
