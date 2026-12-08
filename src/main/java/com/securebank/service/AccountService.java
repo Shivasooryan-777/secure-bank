@@ -9,6 +9,7 @@ import com.securebank.model.Transaction;
 public interface AccountService {
     Account createAccount(String customerName);
     Account getAccountById(int accountId);
+    Account updateCustomerName(int accountId, String customerName);
     void deposit(int accountId, double amount);
     void withdraw(int accountId, double amount);
     void transfer(int fromAccountId, int toAccountId, double amount);

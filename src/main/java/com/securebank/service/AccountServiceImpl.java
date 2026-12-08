@@ -36,6 +36,16 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
+    public Account updateCustomerName(int accountId, String customerName) {
+        if (customerName == null || customerName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Customer name cannot be empty");
+        }
+        Account account = getAccountOrThrow(accountId);
+        account.setCustomerName(customerName.trim());
+        return accountRepository.save(account);
+    }
+
+    @Override
     public void deposit(int accountId, double amount) {
         validateAmount(amount);
         Account account = getAccountOrThrow(accountId);
