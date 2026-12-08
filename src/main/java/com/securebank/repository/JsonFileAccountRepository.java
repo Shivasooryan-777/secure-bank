@@ -15,14 +15,11 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.securebank.model.Account;
 import com.securebank.model.Transaction;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 
 /**
  * JSON file-backed implementation of AccountRepository using Jackson.
  * Drop-in replacement for InMemoryAccountRepository without changing any calling code.
  */
-@Repository
 public class JsonFileAccountRepository implements AccountRepository {
 
     private final File storageFile;
@@ -31,7 +28,6 @@ public class JsonFileAccountRepository implements AccountRepository {
     private final Map<String, List<Integer>> customerNameIndex = new HashMap<>();
     private int nextId = 1;
 
-    @Autowired
     public JsonFileAccountRepository() {
         this("accounts.json");
     }

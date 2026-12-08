@@ -60,3 +60,6 @@ application-local.properties
 # Local JSON data files (Week 4)
 accounts.json
 transactions.json
+
+# Local H2 database files (Week 7)
+data/

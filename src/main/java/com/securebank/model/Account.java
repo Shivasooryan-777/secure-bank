@@ -7,13 +7,48 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderColumn;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+@Entity
+@Table(name = "accounts")
 public class Account {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @Column(name = "customer_name", nullable = false)
     private String customerName;
+
+    @Column(nullable = false)
     private double balance;
-    private final List<Transaction> transactions = new ArrayList<>();
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @JoinColumn(name = "account_id", nullable = false)
+    @OrderColumn(name = "tx_order")
+    private List<Transaction> transactions = new ArrayList<>();
+
+    @Transient
     private final NavigableMap<TransactionKey, Transaction> transactionTree = new TreeMap<>();
+
+    @PostLoad
+    private void rebuildTransactionTree() {
+        transactionTree.clear();
+        for (Transaction tx : transactions) {
+            transactionTree.put(tx.toKey(), tx);
+        }
+    }
 
     public Account() {
     }

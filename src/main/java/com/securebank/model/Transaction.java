@@ -4,6 +4,15 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "transactions")
 public class Transaction {
     public enum Type {
         DEPOSIT,
@@ -14,12 +23,26 @@ public class Transaction {
 
     private static final AtomicLong SEQUENCE_GENERATOR = new AtomicLong(0);
 
+    @Id
     private String id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Type type;
+
+    @Column(nullable = false)
     private double amount;
+
+    @Column(name = "account_ref_id", nullable = false)
     private int accountId;
+
+    @Column(name = "related_account_id")
     private Integer relatedAccountId;
+
+    @Column(nullable = false)
     private LocalDateTime timestamp;
+
+    @Column(nullable = false)
     private long sequence;
 
     // No-arg constructor for Jackson compatibility in Week 4
