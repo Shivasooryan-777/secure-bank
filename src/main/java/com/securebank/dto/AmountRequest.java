@@ -1,4 +1,8 @@
 package com.securebank.dto;
 
-public record AmountRequest(double amount) {
+import jakarta.validation.constraints.Positive;
+
+public record AmountRequest(
+        @Positive(message = "Amount must be greater than zero")
+        double amount) {
 }
